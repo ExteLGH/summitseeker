@@ -1,0 +1,19 @@
+{
+ "name": "summitseeker",
+ "version": "2.0.0",
+ "private": true,
+ "scripts": {
+  "start": "node server.js",
+  "migrate": "node -e \"require('./src/db').migrate()\"",
+  "seed": "node scripts/seed.js",
+  "reset": "node scripts/seed.js --reset",
+  "test": "node --test",
+  "show": "node scripts/show.js"
+ },
+ "dependencies": {
+  "express": "^4.19.2",
+  "better-sqlite3": "^13.0.3",
+  "bcryptjs": "^2.4.3",
+  "jsonwebtoken": "^9.0.2"
+ }
+}
