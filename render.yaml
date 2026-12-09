@@ -1,0 +1,22 @@
+# Konfiguracja wdrożenia na Render (Blueprint). Dysk (disk) wymaga płatnego planu;
+# na darmowym planie usuń sekcję disk i zmienną DB_PATH (baza zerowana przy każdym wdrożeniu).
+services:
+  - type: web
+    name: summitseeker
+    runtime: node
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: TRUST_PROXY
+        value: '1'
+      - key: DB_PATH
+        value: /var/data/data.db
+    disk:
+      name: data
+      mountPath: /var/data
+      sizeGB: 1
